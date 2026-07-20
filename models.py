@@ -17,6 +17,7 @@ class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), unique=True, nullable=False)
     email = db.Column(db.String(120), unique=True, nullable=False)
+    phone_number = db.Column(db.String(20), unique=True, nullable=True)
     created_at = db.Column(db.DateTime, default=datetime.now)
 
     def __repr__(self):
@@ -71,8 +72,8 @@ class Payment(db.Model):
 class  Vehicle(db.Model):
     __tablename__='vehicles'
     id=db.Column(db.Integer,primary_key=True) 
-    user_id=db.Column(db.String(20),db.ForeignKey('users.id'),nullable=False)   
-    plate_number=db.Column(db.Integer,unique=True)
+    user_id=db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)   
+    plate_number=db.Column(db.String(20), unique=True)
     model=db.Column(db.String(55))
     created_at = db.Column(db.DateTime, default=datetime.now)
     updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)
